@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Talvia — Kur'an Okuma Rehberi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sen oku, Talvia takip etsin. iPhone ve Android için Kur'an okuma, öğrenme ve ezber uygulaması.">
+<meta property="og:title" content="Talvia — Kur'an Okuma Rehberi">
+<meta property="og:description" content="Sen oku, Talvia takip etsin. iPhone ve Android'de.">
+<meta property="og:image" content="https://yosemiteee.github.io/talvia-web/simge.png">
+<link rel="icon" href="simge.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+       background:#F7F4EC;color:#17140F;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{width:100%;max-width:400px;padding:32px 24px;text-align:center}
+  img{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 28px rgba(18,72,56,.18)}
+  h1{font:600 32px/1.2 Georgia,"Times New Roman",serif;margin:20px 0 6px}
+  p{margin:0 0 28px;color:#5B554A}
+  .d{display:block;padding:16px;margin:12px 0;border-radius:16px;font-weight:600;
+     text-decoration:none;background:#12523F;color:#fff}
+  .d:focus-visible,footer a:focus-visible{outline:3px solid #B08D3F;outline-offset:3px}
+  footer{margin-top:28px;font-size:14px}
+  footer a{color:#5B554A;display:inline-block;padding:10px 8px}
+  @media (prefers-color-scheme:dark){
+    body{background:#0F1F19;color:#F1ECDF} p,footer a{color:#B9B7A8}
+    .d{background:#F1ECDF;color:#12382C}}
+</style>
+<main>
+  <img src="simge.png" alt="" width="104" height="104">
+  <h1>Talvia</h1>
+  <p id="alt">Sen oku, Talvia takip etsin.</p>
+  <a class="d" id="ios" href="https://apps.apple.com/app/id6799647454">App Store</a>
+  <a class="d" id="and" href="https://play.google.com/store/apps/details?id=app.talvia">Google Play</a>
+  <footer><a href="gizlilik.html" id="g">Gizlilik</a><a href="destek.html" id="s">Destek</a></footer>
+</main>
+<script>
+  if (!/^tr/i.test(navigator.language || 'tr')) {
+    document.documentElement.lang = 'en';
+    alt.textContent = 'You recite, Talvia follows along.';
+    g.textContent = 'Privacy'; s.textContent = 'Support';
+  }
+  // Telefonda doğru mağazaya geç. Geri dönünce sayfada kal: ikinci kez yönlendirme yok.
+  var u = navigator.userAgent, h =
+    /android/i.test(u) ? and.href :
+    /iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? ios.href : '';
+  var ilk = true;
+  try { ilk = !sessionStorage.indir; sessionStorage.indir = 1 } catch (e) {}
+  if (h && ilk) location.href = h;
+</script>
+</html>
